@@ -103,6 +103,7 @@ export async function batchRender(
           const blocks = engine.block.findByName(blockName);
           for (const block of blocks) {
             const fill = engine.block.getFill(block);
+            if (fill == null) continue;
             engine.block.setString(fill, 'fill/image/imageFileURI', imageUrl);
           }
         }
